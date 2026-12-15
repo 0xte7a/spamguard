@@ -79,7 +79,7 @@ Paste an email into the text area and click **Check Email**.
 | Component | Details |
 |---|---|
 | **Vectorizer** | TF-IDF (`ngram_range=(1,2)`, `sublinear_tf=True`, `min_df=5`, `max_df=0.8`) |
-| **Models Tested** | Logistic Regression, LinearSVC, KNN, Naive Bayes |
+| **Models Tested** | Logistic Regression, LinearSVC, KNN |
 | **Best Accuracy** | > 98% on the test set |
 | **Saved Format** | Full `Pipeline` (vectorizer + classifier) via `joblib` |
 
