@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spam Email Detector</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #2c3e50; text-align: center; }
+        textarea { width: 100%; height: 150px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        button { background: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+        .result-box { margin-top: 20px; padding: 15px; border-radius: 5px; }
+        .spam { background: #ffdddd; border: 1px solid #e74c3c; }
+        .ham { background: #ddffdd; border: 1px solid #2ecc71; }
+        .error { background: #fff3cd; border: 1px solid #ffc107; }
+    </style>
+</head>
+<body>
+    <h1>Spam Email Detector</h1>
+    <form method="POST">
+        <textarea name="email_text" placeholder="Paste your email content here..."></textarea>
+        <button type="submit">Check Email</button>
+    </form>
+
+    {% if result %}
+        {% if result == 'spam' %}
+            <div class="result-box spam">
+                <strong>SPAM</strong>
+                <p>{{ explanation }}</p>
+            </div>
+        {% elif result == 'ham' %}
+            <div class="result-box ham">
+                <strong>NOT SPAM</strong>
+                <p>{{ explanation }}</p>
+            </div>
+        {% else %}
+            <div class="result-box error">
+                <strong>Error</strong>
+                <p>{{ explanation }}</p>
+            </div>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
