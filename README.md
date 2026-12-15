@@ -55,7 +55,7 @@ cd spamguard
 ### 2. Install dependencies
 
 ```bash
-pip install flask scikit-learn pandas numpy joblib
+pip install -r requirements.txt
 ```
 
 ### 3. Run the application
